@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Alina ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#020024;
+  font-family:Arial;
+  overflow:hidden;
+  color:white;
+  transition: background 2s;
+}
+
+/* dimmable stars layer */
+#stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  transition: opacity 2s;
+  z-index:1;
+}
+
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  transition:2s;
+}
+
+/* spotlight overlay */
+#spotlight{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, rgba(2,0,36,0.8) 80%);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 2s;
+  z-index:1;
+}
+
+/* container */
+.container{
+  text-align:center;
+  z-index:2;
+}
+
+/* envelope */
+.envelope{
+  position:relative;
+  width:260px;
+  height:160px;
+  background:#fff;
+  border-radius:8px;
+  cursor:pointer;
+  perspective:1000px;
+  margin:auto;
+  overflow:hidden;
+  z-index:2;
+}
+
+.flap{
+  position:absolute;
+  width:0;
+  height:0;
+  border-left:130px solid transparent;
+  border-right:130px solid transparent;
+  border-top:90px solid #ff4d6d;
+  top:0;
+  transform-origin:top;
+  transition:0.8s;
+  z-index:3;
+}
+
+/* hidden letter */
+.letter{
+  position:absolute;
+  width:240px;
+  height:140px;
+  left:10px;
+  top:20px;
+  background:white;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  box-sizing:border-box;
+  font-size:18px;
+  color:#333;
+  transform:translateY(120px);
+  transition:1s;
+  z-index:2;
+}
+
+/* envelope open animation */
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+.envelope.open .letter{
+  transform:translateY(-60px);
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  color:red;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* sparkles */
+.sparkle{
+  position:absolute;
+  font-size:14px;
+  animation:spark 2s infinite;
+}
+@keyframes spark{
+  0%{opacity:0;transform:scale(0);}
+  50%{opacity:1;transform:scale(1.5);}
+  100%{opacity:0;transform:scale(0);}
+}
+
+/* rose petals */
+.petal{
+  position:absolute;
+  font-size:22px;
+  animation:fall 7s linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* shooting star */
+.shooting-star{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  box-shadow:0 0 10px white,0 0 20px white;
+  border-radius:50%;
+  animation:shoot 3s linear forwards;
+}
+@keyframes shoot{
+  0%{transform:translate(-10vw,-10vh);}
+  100%{transform:translate(110vw,60vh);}
+}
+
+/* heart outline */
+.heart-outline{
+  position:absolute;
+  font-size:120px;
+  animation:fadeHeart 2s forwards;
+}
+@keyframes fadeHeart{
+  0%{opacity:0;transform:scale(0.5);}
+  100%{opacity:1;transform:scale(1);}
+}
+
+/* mobile responsiveness */
+@media(max-width:600px){
+  .envelope{
+    width:220px;
+    height:140px;
+  }
+  .flap{
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-top:80px solid #ff4d6d;
+  }
+  .letter{
+    width:200px;
+    font-size:16px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="spotlight"></div>
+
+<div class="container">
+<h2>For Alina 💌</h2>
+
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+  <div class="letter">
+    Dear Alina ❤️ <br><br>
+    Baby you light up my world like nobody else ✨
+  </div>
+</div>
+</div>
+
+<!-- song element -->
+<audio id="song">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* create stars */
+let stars=[]
+let starContainer=document.getElementById("stars")
+for(let i=0;i<150;i++){
+  let star=document.createElement("div")
+  star.className="star"
+  star.style.left=Math.random()*window.innerWidth+"px"
+  star.style.top=Math.random()*window.innerHeight+"px"
+  starContainer.appendChild(star)
+  stars.push(star)
+}
+
+/* ALINA star coordinates */
+let letters=[
+[40,30],[42,25],[44,30],[41,28],[43,28],
+[48,25],[48,30],[48,35],[50,35],
+[54,25],[54,35],[56,25],[56,35],[55,30],
+[60,35],[60,25],[64,35],[64,25],[62,30],
+[68,30],[70,25],[72,30],[69,28],[71,28]
+]
+function formName(){
+  for(let i=0;i<letters.length;i++){
+    let star=stars[i]
+    star.style.left=letters[i][0]+"vw"
+    star.style.top=letters[i][1]+"vh"
+    star.style.width="5px"
+    star.style.height="5px"
+  }
+}
+
+/* shooting star */
+function shootingStar(){
+  let star=document.createElement("div")
+  star.className="shooting-star"
+  star.style.top="10vh"
+  star.style.left="-10vw"
+  document.body.appendChild(star)
+  setTimeout(drawHeart,3000)
+}
+
+function drawHeart(){
+  let heart=document.createElement("div")
+  heart.className="heart-outline"
+  heart.innerHTML="❤️"
+  heart.style.left="45vw"
+  heart.style.top="20vh"
+  document.body.appendChild(heart)
+}
+
+/* cinematic effect */
+function cinematic(){
+  document.getElementById("stars").style.opacity="0.3"
+  document.getElementById("spotlight").style.opacity="1"
+}
+
+/* play music with fade-in */
+function playMusicFadeIn(){
+  let audio=document.getElementById("song")
+  audio.volume=0
+  audio.play().catch(err=>console.log(err))
+  let vol=0
+  let fadeInterval=setInterval(()=>{
+    if(vol<1){
+      vol+=0.02
+      audio.volume=Math.min(vol,1)
+    } else {
+      clearInterval(fadeInterval)
+    }
+  },100) // fade in over ~5 seconds
+}
+
+/* envelope click */
+function openEnvelope(){
+  document.getElementById("envelope").classList.add("open")
+  playMusicFadeIn()
+  createHearts()
+  createSparkles()
+  createPetals()
+  setTimeout(formName,1500)
+  setTimeout(shootingStar,2500)
+  setTimeout(cinematic,1000)
+}
+
+/* hearts */
+function createHearts(){
+  for(let i=0;i<30;i++){
+    let h=document.createElement("div")
+    h.className="heart"
+    h.innerHTML="❤"
+    h.style.left=Math.random()*100+"vw"
+    document.body.appendChild(h)
+  }
+}
+
+/* sparkles */
+function createSparkles(){
+  for(let i=0;i<20;i++){
+    let s=document.createElement("div")
+    s.className="sparkle"
+    s.innerHTML="✨"
+    s.style.left=(40+Math.random()*20)+"vw"
+    s.style.top=(40+Math.random()*20)+"vh"
+    document.body.appendChild(s)
+  }
+}
+
+/* petals */
+function createPetals(){
+  for(let i=0;i<25;i++){
+    let p=document.createElement("div")
+    p.className="petal"
+    p.innerHTML="🌹"
+    p.style.left=Math.random()*100+"vw"
+    document.body.appendChild(p)
+  }
+}
+
+</script>
+
+</body>
+</html>
